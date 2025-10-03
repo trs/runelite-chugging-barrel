@@ -212,10 +212,47 @@ public class LoadoutNames implements PluginLifecycleComponent {
     }
 
     private void updateScrollbar(boolean isSetup) {
+        Widget headerTextWidget = client.getWidget(ChuggingBarrelConstants.PREPOT_DEVICE_CONTENTS_CONTAINER_TEXT2);
+        if (headerTextWidget != null) {
+            headerTextWidget.setHidden(isSetup);
+            headerTextWidget.revalidate();
+        }
+
         Widget scrollContainer = client.getWidget(ChuggingBarrelConstants.LOADOUTS_SCROLL_CONTAINER_ID);
+        Widget scrollbarWidget = client.getWidget(ChuggingBarrelConstants.LOADOUTS_SCROLLBAR_ID);
         Widget loadoutContainer = client.getWidget(ChuggingBarrelConstants.LOADOUT_CONTAINER_IDS[0]);
-        if (scrollContainer == null || loadoutContainer == null || loadoutContainer.isHidden()) {
+        Widget contentsBgWidget = client.getWidget(ChuggingBarrelConstants.PREPOT_DEVICE_CONTENTS_BG);
+        if (scrollContainer == null || loadoutContainer == null || loadoutContainer.isHidden() || contentsBgWidget == null || scrollbarWidget == null) {
             return;
+        }
+
+        var topOffset = contentsBgWidget.getHeight();
+
+        scrollContainer.setYPositionMode(WidgetPositionMode.ABSOLUTE_TOP);
+        scrollContainer.setOriginalY(topOffset);
+        scrollContainer.setHeightMode(WidgetSizeMode.MINUS);
+        scrollContainer.setOriginalHeight(topOffset);
+        scrollContainer.revalidate();
+
+        scrollbarWidget.setYPositionMode(WidgetPositionMode.ABSOLUTE_TOP);
+        scrollbarWidget.setOriginalY(topOffset);
+
+        scrollbarWidget.setHeightMode(WidgetSizeMode.MINUS);
+        scrollbarWidget.setOriginalHeight(topOffset);
+        scrollbarWidget.revalidate();
+
+        var scrollbarBG = scrollbarWidget.getChild(0);
+        if (scrollbarBG != null) {
+          scrollbarBG.setHeightMode(WidgetSizeMode.MINUS);
+          scrollbarBG.setOriginalHeight(32);
+          scrollbarBG.revalidate();
+        }
+        
+        var scrollbarDown = scrollbarWidget.getChild(5);
+        if (scrollbarDown != null) {
+          scrollbarDown.setYPositionMode(WidgetPositionMode.ABSOLUTE_BOTTOM);
+          scrollbarDown.setOriginalY(0);
+          scrollbarDown.revalidate();
         }
 
         int y = 2;

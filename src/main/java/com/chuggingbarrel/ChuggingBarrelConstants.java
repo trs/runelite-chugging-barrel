@@ -1,5 +1,7 @@
 package com.chuggingbarrel;
 
+import net.runelite.api.gameval.InterfaceID;
+
 public class ChuggingBarrelConstants {
     public static final int ITEM_ID = 30000;
 
@@ -7,6 +9,8 @@ public class ChuggingBarrelConstants {
     public static final int CHUGGING_BARREL_VARBIT_VALUE_ON = 5;
     public static final int CHUGGING_BARREL_VARBIT_VALUE_OFF = 0;
 
+    public static final int PREPOT_DEVICE_CONTENTS_CONTAINER_TEXT2 = InterfaceID.Bankside.PREPOT_DEVICE_CONTENTS_CONTAINER_TEXT2;
+    public static final int PREPOT_DEVICE_CONTENTS_BG = InterfaceID.Bankside.PREPOT_DEVICE_CONTENTS_BG;
     public static final int LOADOUTS_SCROLLBAR_ID = 983111;
     public static final int LOADOUTS_SCROLL_CONTAINER_ID = 983112;
     public static final int[] LOADOUT_CONTAINER_IDS = {983113, 983114, 983115, 983116};
