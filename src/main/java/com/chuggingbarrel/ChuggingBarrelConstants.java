@@ -18,8 +18,9 @@ public class ChuggingBarrelConstants {
     public static final int[] LOAD_BUTTON_IDS = {983126, 983117, 983120, 983123};
     public static final int DEPOSIT_POTIONS_ID = 983101;
 
-    public static final int TITLE_WIDGET_HEIGHT = 20;
+    public static final int TITLE_WIDGET_HEIGHT = 14;
 
+    public static final int CHAR_LIMIT = 9;
     public static final int OVERLAY_CHAR_LIMIT = 7;
 
     public static final int BANK_CURRENT_POTIONS_ID = 983109;

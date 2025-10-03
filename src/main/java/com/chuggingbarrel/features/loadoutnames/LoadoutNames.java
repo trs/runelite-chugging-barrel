@@ -164,8 +164,16 @@ public class LoadoutNames implements PluginLifecycleComponent {
 
         Widget loadButton = client.getWidget(loadButtonId);
         if (loadButton != null) {
-            loadButton.setOriginalY(loadButton.getRelativeY() + ChuggingBarrelConstants.TITLE_WIDGET_HEIGHT);
+            loadButton.setYPositionMode(WidgetPositionMode.ABSOLUTE_TOP);
+            loadButton.setOriginalY(ChuggingBarrelConstants.TITLE_WIDGET_HEIGHT);
             loadButton.revalidate();
+
+            Widget saveButton = client.getWidget(loadButtonId + 1);
+            if (saveButton != null) {
+                saveButton.setYPositionMode(WidgetPositionMode.ABSOLUTE_TOP);
+                saveButton.setOriginalY(loadButton.getHeight() + ChuggingBarrelConstants.TITLE_WIDGET_HEIGHT);
+                saveButton.revalidate();
+            }
         }
 
         createLoadoutTitle(loadoutContainer, index);
@@ -178,13 +186,15 @@ public class LoadoutNames implements PluginLifecycleComponent {
         Widget textWidget = loadoutContainer.createChild(1, WidgetType.TEXT);
 
         textWidget.setText(savedLoadoutName != null ? savedLoadoutName : defaultLoadoutName);
-        textWidget.setFontId(FontID.BOLD_12);
-        textWidget.setXTextAlignment(WidgetTextAlignment.CENTER);
+        textWidget.setFontId(FontID.PLAIN_11);
+        textWidget.setXTextAlignment(WidgetTextAlignment.LEFT);
         textWidget.setTextShadowed(true);
         textWidget.setTextColor(16750623);
         textWidget.setOriginalHeight(ChuggingBarrelConstants.TITLE_WIDGET_HEIGHT);
         textWidget.setOriginalWidth(loadoutContainer.getWidth());
-        textWidget.setYTextAlignment(WidgetTextAlignment.CENTER);
+        textWidget.setXPositionMode(WidgetPositionMode.ABSOLUTE_LEFT);
+        textWidget.setOriginalX(6);
+        textWidget.setYTextAlignment(WidgetTextAlignment.BOTTOM);
         textWidget.setHasListener(true);
         textWidget.setAction(0, "Edit");
         textWidget.setName("loadout name");
@@ -192,6 +202,7 @@ public class LoadoutNames implements PluginLifecycleComponent {
             String oldLoadoutName = textWidget.getText();
             chatboxPanelManager.openTextInput(
                     "Loadout name:<br>" +
+                        "(Up to " + ChuggingBarrelConstants.CHAR_LIMIT + " characters)<br>" +
                         "(Only the first " + ChuggingBarrelConstants.OVERLAY_CHAR_LIMIT + " characters will be shown in the overlay)"
                 )
                 .value(Strings.nullToEmpty(oldLoadoutName))
@@ -200,6 +211,9 @@ public class LoadoutNames implements PluginLifecycleComponent {
                         String newLoadoutName = value.trim();
                         if (newLoadoutName.isEmpty()) {
                             newLoadoutName = defaultLoadoutName;
+                        }
+                        if (newLoadoutName.length() > ChuggingBarrelConstants.CHAR_LIMIT) {
+                            newLoadoutName = newLoadoutName.substring(0, ChuggingBarrelConstants.CHAR_LIMIT);
                         }
                         configManager.setConfiguration(ChuggingBarrelConfig.GROUP, String.valueOf(index), newLoadoutName);
                         textWidget.setText(newLoadoutName);
@@ -254,20 +268,5 @@ public class LoadoutNames implements PluginLifecycleComponent {
           scrollbarDown.setOriginalY(0);
           scrollbarDown.revalidate();
         }
-
-        int y = 2;
-        y += (isSetup ? ChuggingBarrelConstants.TITLE_WIDGET_HEIGHT * 4 : 0) + loadoutContainer.getHeight() * 4;
-        y += 8;
-
-        int newHeight = 0;
-
-        if (scrollContainer.getScrollHeight() > 0) {
-            newHeight = (scrollContainer.getScrollY() * y) / scrollContainer.getScrollHeight();
-        }
-
-        scrollContainer.setScrollHeight(y);
-        scrollContainer.revalidateScroll();
-
-        client.runScript(ScriptID.UPDATE_SCROLLBAR, ChuggingBarrelConstants.LOADOUTS_SCROLLBAR_ID, ChuggingBarrelConstants.LOADOUTS_SCROLL_CONTAINER_ID, newHeight);
     }
 }
